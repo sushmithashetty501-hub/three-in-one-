@@ -1,0 +1,6 @@
+{
+  "name": "LARA Assistant Design Flow",
+  "description": "Interactive master design and simulation flow with 48 screens for the LARA Personal Assistant & Diet Coach.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

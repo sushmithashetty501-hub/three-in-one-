@@ -1,0 +1,679 @@
+export const SCREENS_DATA: ScreenConfig[] = [
+  {
+    id: 1,
+    module: "MODULE 1: USER ACCOUNT, ONBOARDING & PROFILE",
+    moduleIndex: 1,
+    name: "Splash / Launch Screen",
+    purpose: "Autodetects session, initializes security, and guides the user into the LARA application flow.",
+    sees: [
+      "Centered glowing LARA & Diet Coach pulse logo with glowing animation ring",
+      "Dynamic loader bar indicating 'Sensing environment... 94%'",
+      "Cosmic slate theme visual background",
+      "Software version marker 'v2.4.0-Production'",
+      "Interactive bypass buttons for simulation testing",
+    ],
+    mockup: {
+      type: "splash",
+      title: "LARA Assistant",
+      subtitle: "Personal Assistant • Smart Alarms • Diet Coach",
+      details: [
+        "Verifying session tokens...",
+        "Database handshake: OK",
+        "DND Focus Vault initialized",
+      ]
+    },
+    specialRules: [
+      "On mount, runs automated token validation check.",
+      "If Google Account OAuth session is detected, bypasses login directly to Screen 6 (Main Dashboard) in 1.2 seconds.",
+    ],
+    actions: [
+      { label: "New User: Start Onboarding", targetId: 2, description: "Launches credentials registration flow" },
+      { label: "Existing User: Go to Home Dashboard", targetId: 6, description: "Simulates active token bypass straight to Dashboard" },
+    ]
+  },
+  {
+    id: 2,
+    module: "MODULE 1: USER ACCOUNT, ONBOARDING & PROFILE",
+    moduleIndex: 1,
+    name: "Unified Authentication Gateway",
+    purpose: "Consolidated login and registration panel supporting email login, signup toggles, phone OTP login, and secure password recovery.",
+    sees: [
+      "Login / Sign Up / Forgot Password interactive layout tabs",
+      "Email and Password secure credential fields",
+      "Password strength indicator bar and confirmation matches",
+      "OTP Numeric 6-digit entry block with 15-minute expiration timer countdown",
+      "Authentic 'Continue with Google' branded OAuth connection button",
+      "Alternative phone-number prefix input (+91) with SMS dispatch trigger",
+    ],
+    mockup: {
+      type: "auth_gateway",
+      title: "Welcome to LARA",
+      subtitle: "Unified Secure Authentication Gateway",
+      details: [
+        "Sign In / Sign Up / Forgot Password Tabs",
+        "Current Mode: Email Credentials",
+        "OAuth: Google Accounts Connected",
+        "Passcode status: Expiring in 14:59",
+      ]
+    },
+    specialRules: [
+      "Complexity Check: Custom sign-up password must include capital letters, numbers, and symbols.",
+      "Account Lockout: 3 failed OTP entry attempts locks the account for 30 minutes to safeguard credentials.",
+      "Database Reset Silent Check: If a forgot-password email is not registered, system returns generic link sent output to prevent enumeration attacks.",
+    ],
+    actions: [
+      { label: "Login / Sign Up Successful", targetId: 3, description: "Authenticates credentials and launches onboarding walkthrough" },
+      { label: "Forgot Password Recovered", targetId: 2, description: "Saves new secure credentials and returns to standard login mode" },
+      { label: "Continue with Google (OAuth)", targetId: 4, description: "Invokes secure calendar account synchronization and loads Goal Wizard" },
+    ]
+  },
+  {
+    id: 3,
+    module: "MODULE 1: USER ACCOUNT, ONBOARDING & PROFILE",
+    moduleIndex: 1,
+    name: "Interactive Onboarding Carousel",
+    purpose: "Educational swipable tutorial detailing LARA's core features: Diet AI Scanning, Calorie Budgeting, AI Chat Coach, and voice-guided automation.",
+    sees: [
+      "Visual carousel with 4 progress steps indicators (Slide 1 of 4)",
+      "High-contrast vector illustrations representing food camera overlays, calorie charts, and dialogue wave graphics",
+      "Header titles: 'Snap Your Food' | 'Track Caloric Budgets' | 'Your Chat Diet Coach' | 'Voice Automation'",
+      "Top-right 'Skip Walkthrough' redirect button",
+      "Bottom navigation elements: Back and Next highlight triggers",
+    ],
+    mockup: {
+      type: "onboarding",
+      title: "Get to Know LARA",
+      subtitle: "Interactive Product Highlights (Slide 1 of 4)",
+      details: [
+        "Slide 1: Camera scans Indian & Global recipe metrics",
+        "Slide 2: Adjusts caloric deficits relative to metabolic objectives",
+        "Slide 3: Chat with personalized 24/7 localized coach",
+        "Slide 4: Voice-driven tasks and calendar synchronizer",
+      ]
+    },
+    specialRules: [
+      "The walk-through carousel is designed to launch strictly once upon initial user registration.",
+      "Skips immediately to Profile Setup Screen 4 when completed or skipped.",
+    ],
+    actions: [
+      { label: "Complete Walkthrough", targetId: 4, description: "Exits tutorial slides and loads Calorie Target Setup Wizard" },
+      { label: "Skip Walkthrough", targetId: 4, description: "Bypasses education guide straight to Profile wizard" },
+    ]
+  },
+  {
+    id: 4,
+    module: "MODULE 1: USER ACCOUNT, ONBOARDING & PROFILE",
+    moduleIndex: 1,
+    name: "Calorie Target Wizard (Profile Setup)",
+    purpose: "Calculates personalized baseline BMR and implements the GOAL-BASED CALORIE RULE to compute the user's daily budget.",
+    sees: [
+      "Wizard progress indicators 'Step 1 of 3: Physical Parameters'",
+      "Numeric selectors for age, weight (kg), and height (cm)",
+      "Segmented control for sex selection (Male | Female | Other)",
+      "Objective grid: 'Weight Loss' (Flame) | 'Weight Gain' (Dumbbell) | 'Yoga' (Lotus) | 'General Fitness' (Heart)",
+      "Exercise levels scale: Not Much | Lightly Active | Moderately Active | Very Active",
+      "Target Summary Box showing live math outcomes: 'Daily Target: X,XXX kcal'",
+    ],
+    mockup: {
+      type: "profile_wizard",
+      title: "Set Your Calorie Targets",
+      subtitle: "Personalized Metabolic Profile Wizard",
+      details: [
+        "Physical Metrics: 28 yrs, 172cm, 68kg",
+        "Objective: Weight Loss (Caloric Deficit Mode)",
+        "Daily Target Budget: 1,650 kcal (Deficit calculated)",
+      ]
+    },
+    specialRules: [
+      "GOAL-BASED CALORIE RULE: BMR computed as (10 × weight) + (6.25 × height) - (5 × age) + (gender factor). Multiplied by activity factor (Not Much=1.2, Lightly=1.375, Moderately=1.55, Very=1.725).",
+      "Adjusts for Goal: Deficit Mode subtracts 500 kcal; Gain Mode adds 400 kcal; Yoga/Fitness maintains baseline.",
+    ],
+    actions: [
+      { label: "Finish Setup & Start", targetId: 6, description: "Commits calculated goals and loads Main Dashboard" },
+    ]
+  },
+  {
+    id: 5,
+    module: "MODULE 1: USER ACCOUNT, ONBOARDING & PROFILE",
+    moduleIndex: 1,
+    name: "Connected Accounts & Sync",
+    purpose: "Aggregates external Google Workspace and Microsoft Outlook accounts to sync calendars.",
+    sees: [
+      "List of linked corporate and personal email addresses",
+      "Sync status icons: Active (Green) | Error (Red) | Loading (Yellow)",
+      "'Add Account' Google OAuth button triggers secure permission screen",
+      "Interactive action buttons: 'Sync Now' | 'Remove Link'",
+    ],
+    mockup: {
+      type: "connected_accounts",
+      title: "Linked Integrations",
+      subtitle: "Aggregate workspace schedules and tools.",
+      details: [
+        "1. sushmitha@vriksha.ai (Google Workspace: Active)",
+        "2. personal.sush@outlook.com (Outlook: Syncing)",
+      ]
+    },
+    specialRules: [
+      "Chronological sync loops every 15 minutes to import external meetings into the daily planner.",
+      "Conflict checks automatically scan linked calendar events to prevent double bookings.",
+    ],
+    actions: [
+      { label: "Back to Settings", targetId: 21, description: "Returns to control panel" },
+    ]
+  },
+  {
+    id: 6,
+    module: "MODULE 2: DASHBOARD & DAILY PLANNING",
+    moduleIndex: 2,
+    name: "Main Dashboard (Home Tab)",
+    purpose: "Primary visual hub displaying time-aware personalized greetings, pending activity counts, and alerts.",
+    sees: [
+      "Time-aware welcome message: 'Good Morning, Sushmitha!'",
+      "Dynamic task status banner '3 tasks remaining today'",
+      "Overdue Task alarm badge (Only past 7 days, hidden if empty)",
+      "Daily highlights card carousel (Next meeting details, hydration status)",
+      "Microphone Floating Action button to activate Voice Assistant",
+      "Bottom persistent Navigation Bar (Home | Planner | Diet | Settings)",
+    ],
+    mockup: {
+      type: "home_dashboard",
+      title: "LARA Command Center",
+      subtitle: "Good Morning, Sushmitha!",
+      details: [
+        "Schedules: 3 tasks pending, 1 overdue",
+        "Upcoming: Tech Sync (11:00 AM Zoom Link)",
+        "Hydration: 4 / 8 Glasses logged today",
+      ]
+    },
+    specialRules: [
+      "Greeting changes automatically based on system time: Morning (5AM-12PM), Afternoon (12PM-5PM), Evening (5PM-5AM).",
+      "Collects unified task lists from local DB and connected calendars.",
+    ],
+    actions: [
+      { label: "Activate LARA Voice", targetId: 19, description: "Launches speech listening interface" },
+      { label: "Go to Daily Planner", targetId: 7, description: "Opens Planner tab" },
+      { label: "Go to Diet Coach", targetId: 8, description: "Opens Health & Diet tab" },
+      { label: "View Alerts History", targetId: 11, description: "Opens notifications history panel" },
+    ]
+  },
+  {
+    id: 7,
+    module: "MODULE 2: DASHBOARD & DAILY PLANNING",
+    moduleIndex: 2,
+    name: "Daily Chronological Planner (Planner Tab)",
+    purpose: "Visual chronological schedule containing sub-tab listings, status check buttons, and TTS voice reader controls.",
+    sees: [
+      "Top horizontal date selector switcher strip with left/right toggle arrows",
+      "Status sub-tabs row: Pending | Completed | Postponed | Overdue",
+      "Chronological scroll list of event cards styled by category icons (Task / Meeting / Reminder / Medicine)",
+      "'Voice Reader' icon button to play text-to-speech schedule synthesis",
+      "'Add Activity' floating '+' button at bottom right",
+    ],
+    mockup: {
+      type: "daily_planner",
+      title: "Daily Scheduler",
+      subtitle: "Planner for: Today, July 6th",
+      details: [
+        "09:00 AM: Gym Workout (Completed)",
+        "11:00 AM: Architecture Review (Meeting - zoom.us/j/123456)",
+        "01:15 PM: Log Lunch Metrics (Reminder - Pending)",
+      ]
+    },
+    specialRules: [
+      "SMART EVENT FILTERING: Skip calendar elements labeled 'Cancelled' or generic holiday notifications automatically.",
+      "Postponed items remain logged on the original day under 'Postponed' tab, but append a new copy on the rescheduled date under 'Pending'.",
+    ],
+    actions: [
+      { label: "Add Activity (+)", targetId: 9, description: "Opens task editor form to create a new activity" },
+      { label: "Tap Activity Card", targetId: 9, description: "Opens editor to modify details, postpone, or delete" },
+      { label: "Speak Schedule (TTS)", targetId: 7, description: "Launches text-to-speech readout" },
+    ]
+  },
+  {
+    id: 8,
+    module: "MODULE 2: DASHBOARD & DAILY PLANNING",
+    moduleIndex: 2,
+    name: "Health & Diet Dashboard (Diet Tab)",
+    purpose: "Primary health cockpit showing calorie indicators, macronutrient levels, hydration, weight logs, and sleep logs.",
+    sees: [
+      "Calorie ring indicator displaying Consumed, Remaining, and target goals",
+      "Macronutrient progression bars (Protein, Carbs, Fats) with exact metrics",
+      "🔥 Streak counter displaying consecutive logging streaks",
+      "Water tracker tile with cups count and '+' hydration recorder",
+      "Step counter gauge with automated Google Fit/Apple Health sync status",
+      "Collapsible meal slots (Breakfast, Lunch, Dinner, Snacks) with camera icons",
+    ],
+    mockup: {
+      type: "diet_dashboard",
+      title: "Fitness & Nutrition Cockpit",
+      subtitle: "🔥 5-Day Logging Streak!",
+      details: [
+        "Calorie Target: 1,650 | Consumed: 1,120 kcal | Remaining: 530 kcal",
+        "Macros: Protein 72g / 120g | Carbs 120g / 180g | Fat 32g / 55g",
+        "Steps: 7,840 / 10,000 steps | Hydration: 4 / 8 glasses",
+      ]
+    },
+    specialRules: [
+      "Offline Sync: Camera scanner saves images locally if offline, and executes neural scan automatically once net returns.",
+    ],
+    actions: [
+      { label: "Scan Food (AI Camera)", targetId: 15, description: "Launches food photo capture" },
+      { label: "Open Multi-Metric Trackers", targetId: 18, description: "Opens details log for water, weight, exercises, and steps" },
+      { label: "Ask Chat Diet Coach", targetId: 17, description: "Launches chatbot nutritionist expert" },
+    ]
+  },
+  {
+    id: 9,
+    module: "MODULE 3: TASK, EVENT & CALENDAR MANAGEMENT",
+    moduleIndex: 3,
+    name: "Task/Event Editor & Creator",
+    purpose: "Unified configuration panel to create, edit, postpone, or delete standard reminders, tasks, meetings, and medicines.",
+    sees: [
+      "Segmented selector strip: Task | Reminder | Meeting | Medicine",
+      "Text input field for Title and textarea for Notes description",
+      "Time selector wheels and calendar date picker",
+      "Meeting join link URL input field with calendar sync toggle",
+      "Postpone button triggering date picker",
+      "Delete button with prompt alert, and star priority toggle",
+    ],
+    mockup: {
+      type: "activity_editor",
+      title: "Configure Activity",
+      subtitle: "Create, Modify, or Reschedule schedules.",
+      details: [
+        "Selected Type: Meeting | Title: Product Architecture Sync",
+        "Schedule: Today at 11:00 AM (Conflict detected!)",
+        "Notes: Review design specs and database schemas.",
+      ]
+    },
+    specialRules: [
+      "MEETING OVERLAP RULE: Checks overlap for Meetings. If a collision is found, intercepts Save and sounds collision prompt: 'You are double-booked. Save anyway?'",
+      "Tasks and medicines do not fire collision warnings and can overlap freely.",
+    ],
+    actions: [
+      { label: "Save & Commit Activity", targetId: 7, description: "Validates, runs collision check, and saves to planner" },
+      { label: "Cancel & Return", targetId: 7, description: "Discards draft and opens Planner" },
+    ]
+  },
+  {
+    id: 10,
+    module: "MODULE 3: TASK, EVENT & CALENDAR MANAGEMENT",
+    moduleIndex: 3,
+    name: "Smart Task Finder & Search",
+    purpose: "Fuzzy text search engine parsing keywords, natural language dates, and linked schedules.",
+    sees: [
+      "Autofocused text search input showing placeholder 'Type e.g., gym tomorrow, meetings...'",
+      "Real-time scroll list of matched task and meeting cards",
+      "Text segment highlights pointing to query hits",
+      "Clear query cross icon and back icon",
+    ],
+    mockup: {
+      type: "task_finder",
+      title: "Query Schedules",
+      subtitle: "Fuzzy search with natural-date parse.",
+      details: [
+        "Search: 'meeting'",
+        "Hits found: 2 matches in active calendar",
+        "1. Tech Sync (Today, 11:00 AM) [Open Details]",
+        "2. Client Handoff (Friday, 3:00 PM)",
+      ]
+    },
+    specialRules: [
+      "Search parser interprets natural descriptions like 'tomorrow', 'next week', 'yesterday' and automatically translates them into date range filters.",
+    ],
+    actions: [
+      { label: "Select Search Result", targetId: 9, description: "Loads selected task inside the details editor" },
+      { label: "Exit Search", targetId: 6, description: "Returns to main dashboard" },
+    ]
+  },
+  {
+    id: 11,
+    module: "MODULE 3: TASK, EVENT & CALENDAR MANAGEMENT",
+    moduleIndex: 3,
+    name: "Notification Hub & Alert Inbox",
+    purpose: "Consolidated audit dashboard logging all custom reminders, automated early meeting notices, and system alarms.",
+    sees: [
+      "Vertical chronological stack of notification cards",
+      "Category tags stating warning level: High-Priority, Smart Nudge, Complete Nudge",
+      "Interactive 'Swipe to Clear' actions next to log items",
+      "Quick check 'Mark as Complete ✓' buttons",
+      "'Clear All Alerts' action button",
+    ],
+    mockup: {
+      type: "alert_inbox",
+      title: "System Alert Logs",
+      subtitle: "Historical register of LARA reminders.",
+      details: [
+        "⏰ Smart Nudge (10:45 AM): Tech Sync starts in 15 mins.",
+        "✓ Completed (09:02 AM): Gym workout logged.",
+        "💧 Nudge (Yesterday): Water goal is behind target!",
+      ]
+    },
+    specialRules: [
+      "SMART DE-CLUTTERING RULE: Triggering a due-time alert automatically sweeps and deletes redundant early warning indicators from the notifications tray.",
+      "Silent mode holds back incoming popups when user is active inside the app, showing a subtle sliding in-app card instead.",
+    ],
+    actions: [
+      { label: "Tap Notification Details", targetId: 9, description: "Loads related schedule inside editor" },
+      { label: "Purge All Alerts", targetId: 11, description: "Wipes alert stack completely" },
+      { label: "Back to Home", targetId: 6, description: "Returns to Main Dashboard" },
+    ]
+  },
+  {
+    id: 12,
+    module: "MODULE 4: SMART NOTIFICATIONS & ADVANCED ALARMS",
+    moduleIndex: 4,
+    name: "Advanced Alarm Configurator",
+    purpose: "Creates and configures high-priority alarms with custom repeat lists, wake sounds, and early notification offsets.",
+    sees: [
+      "Large interactive AM/PM time wheel (Hours | Minutes picker)",
+      "Text entry for Custom Alarm Name",
+      "Ringtone list selector (Default: Radiant Waves)",
+      "Interactive alarm volume slider",
+      "Weekday repeat selection icons row (Mon, Tue, Wed, Thu, Fri, Sat, Sun)",
+      "Offset numeric input: 'Sound alarm precisely X minutes prior to meeting'",
+    ],
+    mockup: {
+      type: "alarm_config",
+      title: "Configure Smart Alarm",
+      subtitle: "Bypasses system silencers on critical triggers.",
+      details: [
+        "Set Time: 07:30 AM | Volume: 80% (Radiant Waves)",
+        "Repeat: Weekdays (Mon-Fri)",
+        "Offset Option: Sound exactly 42 minutes before Tech Sync",
+      ]
+    },
+    specialRules: [
+      "CUSTOM ADVANCE REMINDER RULE: Sound triggers exactly at the custom minute offset prior to the calendar meeting (e.g. 42 minutes before 3:00 PM sound fires alarm at 2:18 PM).",
+    ],
+    actions: [
+      { label: "Save Smart Alarm", targetId: 7, description: "Commits timer parameters and opens Planner" },
+      { label: "Cancel Alarm Config", targetId: 7, description: "Aborts draft" },
+    ]
+  },
+  {
+    id: 13,
+    module: "MODULE 4: SMART NOTIFICATIONS & ADVANCED ALARMS",
+    moduleIndex: 4,
+    name: "Full-Screen Active Alarm Trigger",
+    purpose: "Dominant system takeover screen displaying pulsing visuals and playing alarm sounds, overriding Silent and DND states.",
+    sees: [
+      "FullScreen pulsing neon colored alert background",
+      "Huge digital time indicator with live seconds counter",
+      "Active Alarm custom name displayed large at center",
+      "Equally-proportioned highlight actions: 'SNOOZE' | 'STOP'",
+    ],
+    mockup: {
+      type: "alarm_triggered",
+      title: "07:30 AM",
+      subtitle: "ALARM: Wake Up & Gym Workout!",
+      details: [
+        "🔊 Sounding: Cosmic Harmony (Maximum Volume)",
+        "[ SNOOZE (10 minutes) ]   [ STOP ALARM ]",
+      ]
+    },
+    specialRules: [
+      "Bypasses mobile lock screens, silent profiles, and battery saver protocols to guarantee wakeup signals.",
+    ],
+    actions: [
+      { label: "STOP", targetId: 6, description: "Kills audio track and loads Main Dashboard" },
+      { label: "SNOOZE", targetId: 6, description: "Sets a 10-minute snooze delay and opens Dashboard with notification" },
+    ]
+  },
+  {
+    id: 14,
+    module: "MODULE 4: SMART NOTIFICATIONS & ADVANCED ALARMS",
+    moduleIndex: 4,
+    name: "Focus Hold Vault (DND Meeting Shield)",
+    purpose: "Gathers and silences incoming notifications during calendar meetings, releasing them as an aggregated inbox when meeting ends.",
+    sees: [
+      "Large header title: 'DND Focus Vault'",
+      "Counter display: 'X notifications silenced during meeting'",
+      "Chronological scroll list of captured alerts with original timestamps",
+      "Release All and Clear Vault action buttons",
+      "Follow-up modal card: 'Your meeting Tech Sync just ended. Mark complete or postpone?'",
+    ],
+    mockup: {
+      type: "focus_vault",
+      title: "Silence Shield Active",
+      subtitle: "Silenced notifications collected during meeting.",
+      details: [
+        "Silenced alerts: 2 captured",
+        "1. Reminder: Drink Water (11:15 AM - Held)",
+        "2. Medicine: Multivitamin (11:30 AM - Held)",
+        "Meeting Status: Concluded (Review follow-up details)",
+      ]
+    },
+    specialRules: [
+      "DND MEETING SHIELD: Automatically holds back all notifications during an active synchronized meeting, prompting user to review details when meeting terminates.",
+    ],
+    actions: [
+      { label: "Clear Vault & Done", targetId: 7, description: "Acknowledges all held notifications and opens Planner" },
+    ]
+  },
+  {
+    id: 15,
+    module: "MODULE 5: AI FOOD SCANNER & PERSONAL DIET COACH",
+    moduleIndex: 5,
+    name: "AI Food Scanner & Camera",
+    purpose: "Captures meal photographs or uploads gallery images for deep neural nutrient calculation, supporting offline queueing.",
+    sees: [
+      "Live camera viewfinder frame with circular scanning target area",
+      "Large circular 'Capture / Scan' button at bottom center",
+      "Gallery media upload folder button",
+      "Optional manual description input text bar",
+      "Animated composition analyzer grid overlay indicating processing",
+    ],
+    mockup: {
+      type: "camera_scanner",
+      title: "AI Nutrition Scanner",
+      subtitle: "Align meal inside the guide circle.",
+      details: [
+        "Input check: 'Paneer Butter Masala with 2 Rotis'",
+        "Camera state: Online & Active",
+        "Upload album shortcut [Gallery Folder]",
+      ]
+    },
+    specialRules: [
+      "OFFLINE LOGGING: If disconnected from cellular network, caches scanned frames locally and triggers backend neural calculations when net reconnects.",
+    ],
+    actions: [
+      { label: "Capture Meal", targetId: 16, description: "Captures frame and loads calculated calorie card" },
+      { label: "Upload Photo", targetId: 16, description: "Launches gallery and uploads meal item" },
+      { label: "Cancel Scanner", targetId: 8, description: "Closes camera and opens Diet Dashboard" },
+    ]
+  },
+  {
+    id: 16,
+    module: "MODULE 5: AI FOOD SCANNER & PERSONAL DIET COACH",
+    moduleIndex: 5,
+    name: "Food Scan Results & Scorecard",
+    purpose: "Displays neural identified ingredients, health index, macronutrients, micronutrient DV percentages, and dietary advice.",
+    sees: [
+      "Detected recipe header title: 'Paneer Butter Masala & 2 Rotis'",
+      "Health Score badge indicating rating (e.g. '7.2 / 10')",
+      "Summary bar showing: Calories (580 kcal), Protein (22g), Carbs (65g), Fat (24g)",
+      "Daily Value micronutrient block: Calcium, Sodium, Iron, Vitamin C",
+      "Coaching advice card containing 3 nutritionist bullet warnings",
+      "Add to Daily Log check button and Re-scan button",
+    ],
+    mockup: {
+      type: "scanner_results",
+      title: "Nutritional Analysis",
+      subtitle: "AI recipe identification complete.",
+      details: [
+        "Ingredient Hit: Paneer Butter Masala + 2 Wheat Rotis",
+        "Scorecard: 7.2 / 10 (Good Protein, Watch Sodium)",
+        "Calories: 580 | Pro: 22g | Carbs: 65g | Fat: 24g",
+      ]
+    },
+    specialRules: [
+      "HEALTH SCORE CALCULATION: Index score weights sugars/saturated fats as negatives, while counting fibers/proteins/vitamins as score boosts.",
+      "Vitamins DV percentages dynamically adjust relative to age and gender metrics set in profile.",
+    ],
+    actions: [
+      { label: "Add to Daily Diary Log", targetId: 17, description: "Saves meal macros and calories to log diary" },
+      { label: "Re-scan Meal Photo", targetId: 15, description: "Re-opens scanner camera" },
+    ]
+  },
+  {
+    id: 17,
+    module: "MODULE 5: AI FOOD SCANNER & PERSONAL DIET COACH",
+    moduleIndex: 5,
+    name: "Conversational Diet Coach & Meal Planner",
+    purpose: "Chronological food diary logs coupled with text chat with AI nutrition expert on localized diet suggestions.",
+    sees: [
+      "Dynamic calorie count bar showing Consumed / Target budget",
+      "Chronological diary blocks (Breakfast, Lunch, Dinner, Snacks) displaying logged dishes",
+      "Professional text message chat feed displaying advisor interactions",
+      "Text entry area with submit button",
+      "Quick action card button: 'Generate Custom Day Diet Plan'",
+    ],
+    mockup: {
+      type: "coaching_diary",
+      title: "Diet Coach & Log",
+      subtitle: "Chronological journal & professional advice.",
+      details: [
+        "Diary Lunch: Paneer Masala + 2 Rotis (580 kcal logged)",
+        "Chat Coach: 'Paneer is excellent for weight loss. I can construct a full-day protein schedule for you.'",
+        "[ Generate Full Day Diet Plan ]",
+      ]
+    },
+    specialRules: [
+      "Maintains professional text-only advisor persona, disallowing emojis.",
+      "Meal diary additions automatically re-calculate cumulative metrics in reports in real time.",
+    ],
+    actions: [
+      { label: "Generate Custom Plan", targetId: 17, description: "Generates custom diet plan matching budget target" },
+      { label: "Add breakfast item", targetId: 15, description: "Launches scanner to log breakfast" },
+      { label: "Back to Diet Home", targetId: 8, description: "Returns to general Diet Dashboard" },
+    ]
+  },
+  {
+    id: 18,
+    module: "MODULE 5: AI FOOD SCANNER & PERSONAL DIET COACH",
+    moduleIndex: 5,
+    name: "Multi-Metric Fitness Trackers",
+    purpose: "Consolidated fitness cockpit displaying water counters, sleep logs, body weights, exercise logging, steps progress, and goal workout videos.",
+    sees: [
+      "Navigation sub-tabs strip: Water | Sleep | Weight | Exercise | Steps | Videos",
+      "Hydration cup gauge showing current glass count (e.g., '4 / 8 glasses logged')",
+      "Bedtime/Waketime selectors with elapsed sleep duration calculation",
+      "Body Weight Trend line charts with loss/gain trend arrows",
+      "Active step counter gauge (0.04 kcal / step scale) and video recommendations",
+    ],
+    mockup: {
+      type: "fitness_cockpit",
+      title: "Activity Tracker",
+      subtitle: "Water, Sleep, Weight, & Exercises logs.",
+      details: [
+        "Water: 4 / 8 glasses logged | Sleep: 7.5 hrs (Good Quality)",
+        "Weight: 68.2 kg (Losing weight trend ↓)",
+        "Exercises: Gym Workout (45 mins, -320 kcal)",
+      ]
+    },
+    specialRules: [
+      "CALORIE ALLOWANCE ADJUSTMENT: Burned calories from exercises and steps are added back to the daily remaining calorie allowance.",
+      "Sleep duration automatically calculates elapsed time across midnight.",
+      "Rotates workout video recommendations matching objective (Weight Loss gets cardio, Yoga gets yoga, Weight Gain gets dumbbell routines).",
+    ],
+    actions: [
+      { label: "Back to Diet Home", targetId: 8, description: "Opens general health Dashboard" },
+    ]
+  },
+  {
+    id: 19,
+    module: "MODULE 6: VOICE ASSISTANT & SMART SEARCH",
+    moduleIndex: 6,
+    name: "LARA Voice Assistant & Parsing",
+    purpose: "Mic voice command capturer coupled with natural language detail review to verify interpreted schedules.",
+    sees: [
+      "Pulsing microphone status icon with active wave animation",
+      "Interpreted input cards: Parsed Title, Parsed Date, Parsed Time, Category Dropdown",
+      "Pill help guidelines: 'Try saying: Gym workout tomorrow at 7 AM'",
+      "'Confirm & Save' button and 'Re-record' icon",
+    ],
+    mockup: {
+      type: "voice_assistant",
+      title: "LARA Speech Hub",
+      subtitle: "Speak command & verify interpreted details.",
+      details: [
+        "Spoken audio: 'remind me to meet Dr. Sharma tomorrow at 4 PM'",
+        "Parsed Title: Meet Dr. Sharma | Category: Reminder",
+        "Parsed Schedule: July 7th at 04:00 PM",
+      ]
+    },
+    specialRules: [
+      "NLP Re-parsing: Editing interpreted text fields re-runs background NLP to check if dates or times need re-extraction.",
+    ],
+    actions: [
+      { label: "Confirm & Commit Schedule", targetId: 7, description: "Saves verified event to planner" },
+      { label: "Cancel Voice Hub", targetId: 6, description: "Returns to main Dashboard" },
+    ]
+  },
+  {
+    id: 20,
+    module: "MODULE 6: VOICE ASSISTANT & SMART SEARCH",
+    moduleIndex: 6,
+    name: "Voice Hotel Booking & GPS Concierge",
+    purpose: "GPS locator and multi-step voice booking wizard sorting hotels by rating and executing direct telephone dial protocols.",
+    sees: [
+      "Interactive Google map container with restaurant/hospital location pins",
+      "Hotel destination entry box and GPS coordinates locator toggle",
+      "Budget tier class choices: 💰 Budget | 🏨 Mid-Range | ⭐ Luxury",
+      "Hotel lists sorted by star rating descending, detailing price and distance",
+      "Final review ticket with 'Confirm & Call Hotel 📞' direct dial trigger",
+    ],
+    mockup: {
+      type: "concierge_booking",
+      title: "GPS Maps & Concierge",
+      subtitle: "Multi-step Voice Hotel Booking & GPS search.",
+      details: [
+        "GPS coords: Bangalore (12.9716° N, 77.5946° E) | Budget: Mid-Range",
+        "Nearby Hotel: Royal Orchid (4.5 ⭐, ₹4,500/night, 2.1km away)",
+        "Call Desk Action: dial +91 80 2345 6789",
+      ]
+    },
+    specialRules: [
+      "GPS FALLBACK: If destination is missing, queries GPS location centring nearby hospital/hotel points within 15km.",
+      "HOTEL CALL RULE: Clicking booking button executes tel: tel-dial protocol dialing the hotel's reception desk.",
+    ],
+    actions: [
+      { label: "Confirm Booking & Call Desk", targetId: 6, description: "Opens phone dial dialer and opens Dashboard" },
+      { label: "Back to Home", targetId: 6, description: "Returns to Dashboard" },
+    ]
+  },
+  {
+    id: 21,
+    module: "MODULE 7: REPORTS, REVIEWS & SETTINGS",
+    moduleIndex: 7,
+    name: "Control Panel & Analytics Reports",
+    purpose: "Profile settings, notification alarms, and DND switches, alongside interactive productivity streak charts and macronutrient logs.",
+    sees: [
+      "Settings switches: Master Alert, Dark Mode, DND meetings, meal logs",
+      "Morning summary time clock selector and Evening summary clock",
+      "Linear line charts tracking task completions over a rolling 7-day period",
+      "Segmented macro ratio progress bars (Protein, Carbs, Fats) vs baseline goals",
+      "Action buttons: 'Export PDF Analytics' | 'Export Health PDF'",
+    ],
+    mockup: {
+      type: "reports_settings",
+      title: "Settings & Analytics Control",
+      subtitle: "Unified Settings & Reports cockpit.",
+      details: [
+        "Settings: DND Shield ON | Master Notifications Active | Dark Mode ON",
+        "Productivity: 94% Completion | 12-Day Consecutive Streak",
+        "Nutrition Average: 1,580 / 1,650 kcal daily (Good deficit!)",
+      ]
+    },
+    specialRules: [
+      "Warnings display if selected summary alerts are configured for past timestamps.",
+      "Postponed counts only increment when a task has been shifted more than twice in its history to detect procrastination trends.",
+    ],
+    actions: [
+      { label: "Manage Linked Accounts", targetId: 5, description: "Opens synchronized accounts panel" },
+      { label: "Export PDF Reports", targetId: 21, description: "Assembles logs and compiles download toast" },
+      { label: "Back to Dashboard", targetId: 6, description: "Returns to main Dashboard" },
+    ]
+  }
+];
